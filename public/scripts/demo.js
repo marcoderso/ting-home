@@ -6,6 +6,36 @@
 (function () {
   'use strict';
 
+  // ----- MOBILE NAV (burger) -----
+  const navToggle = document.getElementById('navToggle');
+  const navMobile = document.getElementById('navMobile');
+  function setNav(open) {
+    if (!navToggle || !navMobile) return;
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    navMobile.setAttribute('data-open', open ? 'true' : 'false');
+    navMobile.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('nav-open', open);
+  }
+  if (navToggle && navMobile) {
+    navToggle.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') !== 'true';
+      setNav(open);
+    });
+    navMobile.querySelectorAll('[data-nav-link]').forEach(a => {
+      a.addEventListener('click', () => setNav(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setNav(false);
+    });
+    // Close menu if viewport grows past mobile breakpoint
+    const mql = window.matchMedia('(min-width: 901px)');
+    mql.addEventListener('change', (e) => { if (e.matches) setNav(false); });
+  }
+
+  // ----- viewport helper -----
+  const isMobile = () => window.matchMedia('(max-width: 560px)').matches;
+
   // ----- TAB SWITCHING -----
   const items = document.querySelectorAll('.demo-side .item');
   const panels = document.querySelectorAll('.panel');
@@ -57,8 +87,12 @@
   function renderCloud() {
     if (!wcStage) return;
     wcStage.innerHTML = '';
-    // shuffle a little for organic feel
-    const arr = wcWords.slice().sort(() => Math.random() - 0.5);
+    // On mobile, show only the top words (heaviest first) so the cloud
+    // doesn't overflow or become an unreadable wall of text.
+    const limit = isMobile() ? 8 : wcWords.length;
+    const top = wcWords.slice().sort((a, b) => b.n - a.n).slice(0, limit);
+    // shuffle the visible subset a little for organic feel
+    const arr = top.sort(() => Math.random() - 0.5);
     arr.forEach(({ w, n }) => {
       const el = document.createElement('span');
       el.className = `word ${sizeFor(n)}`;

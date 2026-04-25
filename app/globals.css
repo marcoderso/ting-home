@@ -1042,3 +1042,374 @@ footer.foot .legal a { color: var(--fg3); text-decoration: none; }
   display: block;
   color: var(--ting-ink);
 }
+
+/* ============================================================
+   Mobile refinements (≤ 880px and ≤ 560px)
+   ============================================================ */
+
+/* ---------- Section / type rhythm ---------- */
+@media (max-width: 880px) {
+  .section { padding: 64px 0; }
+  .section .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section .head .num { padding-bottom: 0; }
+  .section .lede { font-size: 17px; margin: -8px 0 28px; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .section { padding: 48px 0; }
+  .section .head h2 { font-size: clamp(30px, 8vw, 44px); }
+}
+
+/* ---------- "Im Einsatz bei" bar ---------- */
+.in-use .row span:empty { display: none; }
+@media (max-width: 720px) {
+  .in-use {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 0;
+  }
+  .in-use .row { gap: 16px; }
+}
+
+/* ---------- Hero / join card ---------- */
+@media (max-width: 560px) {
+  .hero { padding: 64px 0 56px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 64px); margin: 18px 0 18px; }
+  .hero p.lede { font-size: 17px; margin-bottom: 24px; }
+  .hero .glyph-bleed { width: 380px; height: 380px; right: -160px; top: -80px; }
+  .hero .cta .btn { flex: 1; justify-content: center; }
+
+  .join-card { padding: 20px; box-shadow: 5px 5px 0 0 var(--ting-ink); }
+  .join-card .url { font-size: 19px; margin-bottom: 14px; }
+  .join-card .code-row { gap: 14px; }
+  .join-card .code { font-size: 40px; }
+  .join-card .qr { width: 76px; height: 76px; }
+  .join-card .joined {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .join-card .joined .count { font-size: 16px; }
+}
+
+/* ---------- Live demo ---------- */
+@media (max-width: 880px) {
+  .demo-shell { box-shadow: 6px 6px 0 0 var(--ting-ink); }
+
+  /* Tabs become a horizontally scrollable pill row */
+  .demo-side {
+    padding: 12px;
+    gap: 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .demo-side::-webkit-scrollbar { display: none; }
+  .demo-side .h { display: none; }
+  .demo-side .foot { display: none; }
+  .demo-side .item {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    border: 1.5px solid var(--ting-ink);
+    background: var(--ting-bone);
+    scroll-snap-align: start;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .demo-side .item .n { display: none; }
+
+  .demo-stage { padding: 22px; min-height: 0; gap: 16px; }
+  .demo-stage .panel { min-height: 0; gap: 12px; }
+  .demo-stage .question { font-size: clamp(22px, 5.4vw, 30px); }
+  .demo-stage .sub { font-size: 14px; }
+  .demo-stage .footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-align: left;
+  }
+  .demo-stage .footer-row .right { align-self: flex-start; }
+}
+
+/* Wordcloud — smaller sizes, less padding */
+@media (max-width: 560px) {
+  .wc { gap: 2px 10px; padding: 4px; }
+  .wc .word.size-xl { font-size: 38px; }
+  .wc .word.size-lg { font-size: 28px; }
+  .wc .word.size-md { font-size: 20px; }
+  .wc .word.size-sm { font-size: 15px; }
+  .wc .word.size-xs { font-size: 12px; }
+}
+
+/* Poll — label above, bar full width below */
+@media (max-width: 560px) {
+  .poll { gap: 16px; }
+  .poll .row {
+    grid-template-columns: 28px 1fr auto;
+    grid-template-areas:
+      "letter label  pct"
+      "letter bar    bar";
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: center;
+  }
+  .poll .row .letter { grid-area: letter; align-self: center; }
+  .poll .row .bar-track {
+    grid-area: bar;
+    height: 22px;
+  }
+  .poll .row .bar-label {
+    position: static;
+    transform: none;
+    grid-area: label;
+    color: var(--ting-ink);
+    font-size: 14px;
+    line-height: 1.2;
+    padding: 0;
+  }
+  .poll .row.lead .bar-label { color: var(--ting-vote); }
+  .poll .row .pct {
+    grid-area: pct;
+    text-align: right;
+    font-size: 14px;
+    min-width: 0;
+  }
+}
+
+/* Scale — label + avg above the track */
+@media (max-width: 560px) {
+  .scale-wrap { gap: 18px; padding-top: 4px; }
+  .scale-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "lab avg"
+      "track track";
+    column-gap: 14px;
+    row-gap: 8px;
+  }
+  .scale-row .lab { grid-area: lab; font-size: 14px; }
+  .scale-row .avg { grid-area: avg; font-size: 14px; text-align: right; }
+  .scale-row .track { grid-area: track; }
+}
+
+/* Q&A — stamp drops under the body */
+@media (max-width: 560px) {
+  .qa-item {
+    grid-template-columns: 28px 1fr;
+    grid-template-areas:
+      "vote body"
+      ".    stamp";
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 12px;
+  }
+  .qa-item .vote-up { grid-area: vote; }
+  .qa-item > div:not(.vote-up):not(.stamp) { grid-area: body; }
+  .qa-item .stamp {
+    grid-area: stamp;
+    justify-self: start;
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+  .qa-item .body { font-size: 14px; }
+}
+
+/* ---------- Question types tiles ---------- */
+@media (max-width: 880px) {
+  .qtypes { gap: 10px; }
+  .qtype {
+    padding: 14px;
+    box-shadow: 3px 3px 0 0 var(--ting-ink);
+  }
+  .qtype .name { font-size: 14px; }
+  .qtype .desc { font-size: 10px; letter-spacing: 0.06em; }
+  .qtype .visual { margin-bottom: 10px; }
+  .mini-svg { height: 56px; }
+  /* Touch active state — replaces hover */
+  .qtype:active {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 0 var(--ting-vote);
+  }
+}
+@media (max-width: 560px) {
+  .qtype { padding: 12px; }
+  .qtype .name { font-size: 13px; }
+  .mini-svg { height: 48px; }
+}
+
+/* ---------- Steps (How it works) ---------- */
+@media (max-width: 880px) {
+  .step { min-height: 0; padding: 24px; }
+  .step h4 { font-size: 22px; }
+}
+
+/* ---------- Use cases ---------- */
+@media (max-width: 760px) {
+  .use { padding: 24px; min-height: 0; gap: 14px; }
+  .use h3 { font-size: 26px; }
+  .use p { font-size: 15px; }
+}
+
+/* ---------- Open source / terminal ---------- */
+@media (max-width: 560px) {
+  .os h3 { font-size: 28px; }
+  .os .stat { padding: 14px; }
+  .os .stat .num { font-size: 22px; }
+  .terminal {
+    font-size: 11.5px;
+    box-shadow: 5px 5px 0 0 var(--ting-vote);
+  }
+  .terminal .body {
+    padding: 14px;
+    overflow-x: auto;
+  }
+  .terminal .l { white-space: nowrap; }
+}
+
+/* ---------- Pricing ---------- */
+@media (max-width: 560px) {
+  .tier { padding: 24px; min-height: 0; }
+  .tier h4 { font-size: 26px; }
+  .tier .price { font-size: 48px; }
+}
+
+/* ---------- FAQ ---------- */
+@media (max-width: 560px) {
+  .q-item { padding: 18px 0; }
+  .q-item summary { font-size: 18px; gap: 14px; }
+  .q-item summary .icn { width: 24px; height: 24px; font-size: 14px; }
+  .q-item .a { font-size: 15px; margin-top: 12px; }
+}
+
+/* ---------- Final CTA ---------- */
+@media (max-width: 560px) {
+  .cta-stamp { padding: 80px 0; }
+  .cta-stamp h2 { font-size: clamp(40px, 11vw, 60px); }
+  .cta-stamp p { font-size: 17px; margin-bottom: 26px; }
+  .cta-stamp .glyph-bg {
+    width: 460px;
+    height: 460px;
+    right: -150px;
+    bottom: -150px;
+  }
+  .cta-stamp .cta-row .btn { flex: 1; justify-content: center; }
+}
+
+/* ---------- Footer ---------- */
+@media (max-width: 720px) {
+  footer.foot .legal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  footer.foot .legal .links { flex-wrap: wrap; gap: 12px; }
+}
+
+/* ---------- Wordmark stamp ---------- */
+@media (max-width: 560px) {
+  .wordmark-stamp { padding-top: 32px; }
+}
+
+/* ============================================================
+   Mobile burger menu (visible ≤ 900px only)
+   ============================================================ */
+.nav-toggle { display: none; }
+.nav-mobile { display: none; }
+
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid var(--ting-ink);
+    background: var(--ting-paper);
+    cursor: pointer;
+    padding: 0;
+    margin-left: 6px;
+    transition: background 120ms;
+  }
+  .nav-toggle:hover { background: var(--ting-bone); }
+  .nav-toggle .bars {
+    display: inline-block;
+    width: 18px;
+    height: 14px;
+    position: relative;
+  }
+  .nav-toggle .bars::before,
+  .nav-toggle .bars::after,
+  .nav-toggle .bars span {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--ting-ink);
+    transition: transform 220ms var(--ease-civic),
+                top 220ms var(--ease-civic),
+                bottom 220ms var(--ease-civic),
+                opacity 120ms;
+  }
+  .nav-toggle .bars::before { top: 0; }
+  .nav-toggle .bars span { top: 6px; display: block; }
+  .nav-toggle .bars::after { bottom: 0; }
+  .nav-toggle[aria-expanded="true"] .bars::before {
+    top: 6px;
+    transform: rotate(45deg);
+  }
+  .nav-toggle[aria-expanded="true"] .bars::after {
+    bottom: 6px;
+    transform: rotate(-45deg);
+  }
+  .nav-toggle[aria-expanded="true"] .bars span { opacity: 0; }
+
+  .nav-mobile {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--ting-paper);
+    z-index: 45;
+    transform: translateY(-100%);
+    transition: transform 320ms var(--ease-stamp);
+    padding: 88px 24px 32px;
+    overflow-y: auto;
+  }
+  .nav-mobile[data-open="true"] { transform: translateY(0); }
+  .nav-mobile a {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ting-ink);
+    text-decoration: none;
+    padding: 16px 0;
+    border-bottom: 1.5px solid var(--ting-ink);
+  }
+  .nav-mobile .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .nav-mobile .actions .btn {
+    justify-content: center;
+    font-size: 16px;
+    padding: 14px 18px;
+  }
+  body.nav-open { overflow: hidden; }
+}
+
+@media (max-width: 560px) {
+  nav.top { padding: 12px 18px; }
+  nav.top .brand { font-size: 22px; }
+  nav.top .brand svg { width: 20px; height: 20px; }
+  nav.top > .actions { display: none; }
+}
